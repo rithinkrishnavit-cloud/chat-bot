@@ -1,8 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
-from django.shortcuts import render
-
 from .services import generate_ai_response
 
 
@@ -21,8 +18,9 @@ def chatbot_view(request):
         else:
             try:
                 answer = generate_ai_response(question)
-            except Exception:
-                # Log detailed exception on the server in production.
+            except Exception as e:
+                # Testing only: shows the real error in the terminal.
+                print("GEMINI ERROR:", repr(e))
                 error = (
                     "Sorry, the AI service could not process "
                     "your request. Please try again."
